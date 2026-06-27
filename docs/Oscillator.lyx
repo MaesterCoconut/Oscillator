@@ -1,0 +1,3152 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\begin_preamble
+\usepackage[use-david]{culmus}
+\end_preamble
+\use_default_options true
+\maintain_unincluded_children no
+\language american
+\language_package default
+\inputencoding auto-legacy
+\fontencoding auto
+\font_roman "default" "David"
+\font_sans "default" "David"
+\font_typewriter "default" "David"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement H
+\float_alignment class
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date true
+\justification default
+\crossref_package refstyle
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\headheight 0.5in
+\headsep 0.5in
+\footskip 0.5in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation 0bp
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Numerical Simulation of a Damped Driven Harmonic Oscillator
+\end_layout
+
+\begin_layout Author
+Itai Ilberg | 215578600
+\end_layout
+
+\begin_layout Standard
+
+\lang hebrew
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status collapsed
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Var}{{\rm Var}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Cov}{{\rm Cov}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Normal}{{\rm Normal}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\oc}[2]{\left[#1,#2\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\co}[2]{\left(#1,#2\right]}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Fou}[1]{\mathcal{F}\left[#1\right]}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Lap}[1]{\mathcal{L}\left[#1\right]}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\InFou}[1]{\mathcal{F}^{-1}\left[#1\right]}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\InLap}[1]{\mathcal{L}^{-1}\left[#1\right]}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lop}{\text{L'Hôpital}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\limsup}{\underset{n\rightarrow\infty}{\text{lim sup}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\liminf}{\underset{n\rightarrow\infty}{\text{lim inf}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\pol}{{\rm pol}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\nf}[2]{\nicefrac{#1}{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ra}{\rightarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lra}{\longrightarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\la}{\leftarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lla}{\longleftarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\del}{\nabla}
+{\nabla}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\scal}[2]{#1\cdot#2}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\vect}[2]{#1\times#2}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\d}{\text{d}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\onef}[1]{\frac{1}{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\La}{\Longleftarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Ra}{\implies}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dof}[2]{\frac{\partial#1}{\partial#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ddof}[2][x]{\frac{\partial^{2}#2}{\partial^{2}#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\doff}[3][x][y]{\frac{\partial^{2}#3}{\partial#1\partial#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Av}{\vec{A}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Bv}{\vec{B}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Cv}{\vec{C}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Dv}{\vec{D}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Ev}{\vec{E}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Fv}{\vec{F}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Gv}{\vec{G}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Hv}{\vec{H}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Iv}{\vec{I}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Jv}{\vec{J}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Kv}{\vec{K}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Lv}{\vec{L}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Mv}{\vec{M}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Nv}{\vec{N}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Ov}{\vec{O}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Pv}{\vec{P}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Qv}{\vec{Q}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Rv}{\vec{R}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Sv}{\vec{S}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Tv}{\vec{T}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Uv}{\vec{U}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Vv}{\vec{V}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Wv}{\vec{W}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Xv}{\vec{X}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Yv}{\vec{Y}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\Zv}{\vec{Z}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\av}{\vec{a}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\bv}{\vec{b}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\cv}{\vec{c}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dv}{\vec{d}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ev}{\vec{e}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fv}{\vec{f}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\gv}{\vec{g}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hv}{\vec{h}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\iv}{\vec{i}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\jv}{\vec{j}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\kv}{\vec{k}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lv}{\vec{l}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\mv}{\vec{m}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\nv}{\vec{n}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ov}{\vec{o}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\pv}{\vec{p}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\qv}{\vec{q}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\rv}{\vec{r}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\sv}{\vec{s}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\tv}{\vec{t}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\uv}{\vec{u}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\vv}{\vec{v}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\wv}{\vec{w}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\xv}{\vec{x}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\yv}{\vec{y}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\zv}{\vec{z}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hr}{\hat{r}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hp}{\hat{\phi}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hth}{\hat{\theta}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hx}{\hat{x}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hy}{\hat{y}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hz}{\hat{z}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hro}{\hat{\rho}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hu}{\hat{u}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hn}{\hat{n}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\he}[1][i]{\hat{e}_{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\hE}[1][i]{\hat{E}_{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\krond}[2][i][j]{\delta_{#1#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\levie}[3][i][j][k]{\varepsilon_{#1#2#3}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\vphi}{\varphi}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\noindent
+\align right
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\epv}{\varepsilon}
+{\varepsilon}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ep}{\epsilon}
+{\epsilon}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\l}{\mathcal{L}}
+{\mathcal{L}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\h}{\hbar}
+{\hbar}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\r}{\rho}
+{\rho}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\renewcommand{\l}{\ell}
+{\ell}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\crp}{\times}
+{\times}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\detii}[4]{\left|\begin{array}{cc}
+#1 & #2\\
+#3 & #4
+\end{array}\right|}
+{\left|\begin{array}{cc}
+#1 & #2\\
+#3 & #4
+\end{array}\right|}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\detiii}[9]{\left|\begin{array}{ccc}
+#1 & #2 & #3\\
+#4 & #5 & #6\\
+#7 & #8 & #9
+\end{array}\right|}
+{\left|\begin{array}{ccc}
+#1 & #2 & #3\\
+#4 & #5 & #6\\
+#7 & #8 & #9
+\end{array}\right|}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\abs}[1]{\left|#1\right|}
+{\left|#1\right|}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\brackets}[1]{\left(#1\right)}
+{\left)#1\right(}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fproj}[2]{\mathrm{proj}_{\mathit{#2}}\left(#1\right)}
+{\mathrm{proj}_{\mathit{#2}}\left)#1\right(}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert }
+{\left\Vert #1\right\Vert }
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\real}{\mathbb{R}}
+{\mathbb{R}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\C}{\mathrm{Constant}}
+{\mathrm{Constant}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\c}{{\rm Const.}}
+{{\rm Const.}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\cc}{{\rm c.c.}}
+{{\rm c.c.}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\proj}{\mathrm{proj}}
+{\mathrm{proj}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ae}{\alpha}
+{\alpha}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\be}{\beta}
+{\beta}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dVcr}{\mathrm{d}x\mathrm{d}y\mathrm{d}z}
+{\mathrm{d}x\mathrm{d}y\mathrm{d}z}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dVcl}{\rho\mathrm{d}\rho\mathrm{d}\phi\mathrm{d}z}
+{\rho\mathrm{d}\rho\mathrm{d}\phi\mathrm{d}z}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dVsp}{r^{2}\sin\theta\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi}
+{r^{2}\sin\theta\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dAx}{\mathrm{d}y\mathrm{d}z}
+{\mathrm{d}y\mathrm{d}z}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dAy}{\mathrm{d}x\mathrm{d}z}
+{\mathrm{d}x\mathrm{d}z}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dAzcr}{\mathrm{d}x\mathrm{d}y}
+{\mathrm{d}x\mathrm{d}y}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dlcr}{\mathrm{d}x\hat{x}+\mathrm{d}y\hat{y}+\mathrm{d}z\hat{z}}
+{\mathrm{d}x\hat{x}+\mathrm{d}y\hat{y}+\mathrm{d}z\hat{z}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dArho}{\rho\mathrm{d}\phi\mathrm{d}z}
+{\rho\mathrm{d}\phi\mathrm{d}z}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dAphc}{\mathrm{d}\rho\mathrm{d}z}
+{\mathrm{d}\rho\mathrm{d}z}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dAzcl}{\rho\mathrm{d}\rho\mathrm{d}\phi}
+{\rho\mathrm{d}\rho\mathrm{d}\phi}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dlcl}{\mathrm{d}\rho\hat{\rho}+\rho\mathrm{d}\phi\hat{\phi}+\mathrm{d}z\hat{z}}
+{\mathrm{d}\rho\hat{\rho}+\rho\mathrm{d}\phi\hat{\phi}+\mathrm{d}z\hat{z}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dAr}{r^{2}\sin\theta\mathrm{d}\theta\mathrm{d}\phi}
+{r^{2}\sin\theta\mathrm{d}\theta\mathrm{d}\phi}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dAth}{r\sin\theta\mathrm{d}r\mathrm{d}\phi}
+{r\sin\theta\mathrm{d}r\mathrm{d}\phi}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dAphs}{r\mathrm{d}r\mathrm{d}\theta}
+{r\mathrm{d}r\mathrm{d}\theta}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dlsp}{\mathrm{d}r\hat{r}+r\mathrm{d}\theta\hat{\theta}+r\sin\theta\mathrm{d}\phi\hat{\phi}}
+{\mathrm{d}r\hat{r}+r\mathrm{d}\theta\hat{\theta}+r\sin\theta\mathrm{d}\phi\hat{\phi}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\cint}{\ointop}
+{\ointop}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\renewcommand{\d}{\mathrm{d}}
+{\mathrm{d}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\p}{\partial}
+{\partial}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\renewcommand{\O}{\Omega}
+{\Omega}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\o}{\omega}
+{\omega}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\de}{\delta}
+{\delta}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\t}{\tau}
+{\tau}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\D}{\Delta}
+{\Delta}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\n}{\nabla}
+{\nabla}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\grd}{\vec{\nabla}}
+{\vec{\nabla}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\rot}{\vec{\nabla}\times}
+{\vec{\nabla}\times}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\F}{\mathcal{F}}
+{\mathcal{F}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\k}{k_{B}}
+{k_{B}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\b}{\boxempty}
+{\boxempty}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\th}{\theta}
+{\theta}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ph}{\phi}
+{\phi}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\phv}{\varphi}
+{\varphi}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\w}{\psi}
+{\psi}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\P}{\mathcal{P}}
+{\mathcal{P}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\i}{\hat{\mathbb{I}}}
+{\hat{\mathbb{I}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\E}{\mathcal{E}}
+{\mathcal{E}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\gl}{\lambda}
+{\lambda}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\res}{{\rm Res}}
+{{\rm Res}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\H}{\mathcal{H}}
+{\mathcal{H}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\pt}{\cdot}
+{\cdot}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\W}{\Psi}
+{\Psi}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\odeg}{\textdegree}
+{\textdegree}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\eps}{\ep_{0}}
+{\ep_{0}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\mus}{\mu_{0}}
+{\mu_{0}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\nkl}{nk\ell}
+{nk\ell}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\nlm}{n\ell m}
+{n\ell m}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\up}{\uparrow}
+{\uparrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\down}{\downarrow}
+{\downarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\erf}{{\rm erf}}
+{{\rm erf}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\LR}{\Longleftrightarrow}
+{\Longleftrightarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\infint}{\int^{\infty}_{-\infty}}
+{\int^{\infty}_{-\infty}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\rt}{\Rightarrow}
+{\Rightarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ot}{\leftarrow}
+{\leftarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lr}{\leftrightarrow}
+{\leftrightarrow}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\sinc}{{\rm sinc}}
+{{\rm sinc}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\tr}{{\rm tr}}
+{{\rm tr}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\sign}{{\rm sign}}
+{{\rm sign}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\prp}{\propto}
+{\propto}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ang}{\mathring{{\rm A}}}
+{\mathring{{\rm A}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\u}[2]{\underset{#2}{\underbrace{#1}}}
+{\underset{#2}{\underbrace{#1}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\a}[2]{\overset{#2}{\overbrace{#1}}}
+{\overset{#2}{\overbrace{#1}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\f}[2]{\frac{#1}{#2}}
+{\frac{#1}{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\cf}[2]{\cfrac{#1}{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\pf}[1]{\dfrac{\p}{\p#1}}
+{\dfrac{\p}{\p#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\df}[1]{\dfrac{\d}{\d#1}}
+{\dfrac{\d}{\d#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ppf}[1]{\dfrac{\p^{2}}{\p#1^{2}}}
+{\dfrac{\p^{2}}{\p#1^{2}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\pp}[2]{\dfrac{\p#1}{\p#2}}
+{\dfrac{\p#1}{\p#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ppp}[2]{\dfrac{\p^{2}#1}{\p#2^{2}}}
+{\dfrac{\p^{2}#1}{\p#2^{2}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\pl}[2]{\f{\partial#1}{\partial#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\plf}[1]{\f{\partial}{\partial#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\pll}[2]{\f{\p^{2}#1}{\p{#2^{2}}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\plpl}[3]{\f{\p^{2}#1}{\p#2{\p}#3}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\plpf}[2]{\f{\p^{2}}{\p#1{\p}#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dd}[2]{\dfrac{\d#1}{\d#2}}
+{\dfrac{\d#1}{\d#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ddd}[2]{\dfrac{\d^{2}#1}{\d#2^{2}}}
+{\dfrac{\d^{2}#1}{\d#2^{2}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dl}[2]{\f{\d#1}{\d#2}}
+{\f{\d#1}{\d#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\dldl}[2]{\dl{^{2}#1}{#2^{2}}}
+{\dl{^{2}#1}{#2^{2}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\DD}[2]{\f{{\rm D}#1}{{\rm D}#2}}
+{\f{{\rm D}#1}{{\rm D}#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\DDD}[2]{\DD{^{2}#1}{#2^{2}}}
+{\DD{^{2}#1}{#2^{2}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\plp}[3]{\dfrac{\p^{2}#1}{\p#2{\p}#3}}
+{\dfrac{\p^{2}#1}{\p#2{\p}#3}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ti}[1]{\tilde{#1}}
+{\tilde{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\sep}[1]{\left.#1\right|}
+{\left.#1\right|}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\when}[1]{\left.#1\right|}
+{\left.#1\right|}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\sp}[2]{\left\langle #1,#2\right\rangle }
+{\left\langle #1,#2\right\rangle }
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\tag}[1]{#1^{\prime}}
+{#1^{\prime}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\tatg}[1]{#1^{\prime\prime}}
+{#1^{\prime\prime}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor }
+{\left\lfloor #1\right\rfloor }
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil }
+{\left\lceil #1\right\rceil }
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\v}[1]{\mathbf{#1}}
+{\mathbf{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\s}[1]{\sqrt{#1}}
+{\sqrt{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ly}[1]{{\rm Ly}#1}
+{{\rm Ly}#1}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lya}{\ly{\alpha}}
+{\ly{\alpha}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lyb}{\ly{\beta}}
+{\ly{\beta}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lyg}{\ly{\gamma}}
+{\ly{\gamma}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\xra}[2]{\xrightarrow[#2]{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\xla}[2]{\xleftarrow[#2]{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\pols}[1]{#1\left[X\right]}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\pars}[1]{\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fmin}[1]{\min\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fsin}[1]{\sin\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fcos}[1]{\cos\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ftan}[1]{\tan\pars{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fsec}[1]{\text{sec}\pars{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\secp}[2][2]{\text{sec}^{#1}\pars{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fln}[1]{\ln\pars{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ei}[1]{e^{i#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\mie}[1]{e^{-i#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\renewcommand{\abs}[1]{\left|#1\right|}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fim}[1]{{\rm Im}\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fdom}[1]{{\rm Dom}\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\redu}[2]{\when{#1}_{\fdom{#2}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\func}[3]{#1:#2\rightarrow#3}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\set}[1][]{\left\{  #1\right\}  }
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ff}[1]{f\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lnabs}[1]{\ln\left|#1\right|}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fatan}[1]{\arctan\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\facos}[1]{\arccos\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fasin}[1]{\arcsin\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fsols}[2]{{\rm Sol}_{#1}\left(#2\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ford}[1]{{\rm ord}\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\flog}[2]{\log_{#1}\left(#2\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fMat}[3][m][n][\mathbb{\mathbb{F}}]{{\rm M}_{#1\times#2}\left(#3\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fSMat}[2][n]{{\rm M}_{#1}\left(#2\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fcosh}[1]{\cosh\pars{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fsinh}[1]{\sinh\pars{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\coshp}[2][2]{\cosh^{#1}\pars{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\sinhp}[2][2]{\sinh^{#1}\pars{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\sinp}[2][2]{\sin^{#1}\pars{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\cosp}[2][2]{\cos^{#1}\pars{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\tanp}[2][2]{\tan^{#1}\pars{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lnp}[2][2]{\ln^{#1}\pars{#2}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\frm}[2]{{\rm #1}\left(#2\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fre}[1]{\frm{Re}{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fdiag}[1]{\frm{diag}{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fadj}[1]{\frm{adj}{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fdim}[1]{\frm{dim}{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fdeg}[1]{\frm{deg}{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\frank}[1]{{\rm Rank}\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fker}[1]{{\rm Ker}\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fnull}[1]{{\rm N}\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\mcl}[1]{\mathcal{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fId}{\mathrm{Id}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\numadj}[1][z]{\overline{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\fchar}[1][\mathbb{F}]{\mathrm{char}\pars{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ftr}[1][]{\text{tr}\pars{#1}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\cset}{\mathbb{C}}
+{\mathbb{C}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\rset}{\mathbb{R}}
+{\mathbb{R}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\qset}{\mathbb{Q}}
+{\mathbb{Q}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\zset}{\mathbb{Z}}
+{\mathbb{Z}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\nset}{\mathbb{N}}
+{\mathbb{N}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\FF}{\mathbb{F}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\spn}[1]{\mathrm{span}\left\{  #1\right\}  }
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\col}[1]{\mathrm{col}\left\{  #1\right\}  }
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\row}[1]{\mathrm{row}\left\{  #1\right\}  }
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\diven}[1]{\grd\pt#1}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\curl}[1]{\grd\crp#1}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\gf}[1]{g\left(#1\right)}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\lim}[2]{\underset{#1\to#2}{{\rm lim}}}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\bra}[1]{\left\langle #1\right|}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang hebrew
+\begin_inset FormulaMacro
+\newcommand{\ket}[1]{\left|#1\right\rangle }
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+x''\left(t\right)+2\gamma x'\left(t\right)+\o^{2}_{0}x\left(t\right)=\f{F_{0}}m\cos\left(\Omega t\right)+\sigma\eta\left(t\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+Required Parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\begin{cases}
+\o_{0} & \text{Natural Frequency}\\
+\gamma & \text{Dampning Coefficient}\\
+\f{F_{0}}m & \text{Driving Force Amplitude}\\
+\Omega & \text{Driving Force Frequency}\\
+\sigma & \text{Random Noise Coefficient}\\
+{\rm \text{Noise Seed}} & \text{Gaussian Noise Seed}
+\end{cases}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+Random Numbers and Time Series
+\end_layout
+
+\begin_layout Standard
+To make sure 
+\begin_inset Formula $\d t\ll\f 1{\omega_{0}}$
+\end_inset
+
+,
+ define 
+\begin_inset Formula $\d t=\nf{\f 1{\omega_{0}}}{100}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In addition,
+ in order to reach the state where the homogeneous solution decays 
+\begin_inset Formula $\tau=\f 1{\gamma}\Ra T_{{\rm final}}\gg\tau=\f 1{\gamma}$
+\end_inset
+
+,
+ define 
+\begin_inset Formula $T_{\mathrm{final}}=\f 1{\gamma}\pt100$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Section*
+Re-Write the Equation
+\end_layout
+
+\begin_layout Standard
+Define 
+\begin_inset Formula $v=x'$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+x''\left(t\right)=v'\left(t\right)\Ra & v'\left(t\right)=-2\gamma v\left(t\right)-\o^{2}_{0}x\left(t\right)+\f{F_{0}}m\cos\left(\Omega t\right)+\sigma\eta\left(t\right)\\
+\Ra & \begin{cases}
+x' & =v\\
+v' & =-2\gamma v\left(t\right)-\o^{2}_{0}x\left(t\right)+\f{F_{0}}m\cos\left(\Omega t\right)+\sigma\eta\left(t\right)
+\end{cases}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+And in terms of 
+\begin_inset Formula $y=\begin{bmatrix}x\\
+v
+\end{bmatrix}$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\dl yt=\dl{}t\begin{bmatrix}x\\
+v
+\end{bmatrix}=\begin{bmatrix}x'\\
+v'
+\end{bmatrix}=\begin{bmatrix}v\left(t\right)\\
+-2\gamma v\left(t\right)-\o^{2}_{0}x\left(t\right)+\f{F_{0}}m\cos\left(\Omega t\right)+\sigma\eta\left(t\right)
+\end{bmatrix}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Plugging in our numbers:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\begin{bmatrix}x'\\
+v'
+\end{bmatrix}=\begin{bmatrix}v\left(t\right)\\
+-\f 23v\left(t\right)-\left(5.2\pi\right)^{2}x\left(t\right)+\cos\left(1.2\pi t\right)+0.55\eta\left(t\right)
+\end{bmatrix}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document
