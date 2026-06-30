@@ -1,9 +1,10 @@
 import params
 import oscillator
 import noise
+import plot
+import stat_analysis
 import numpy as np
 import scipy.integrate as integ
-import matplotlib.pyplot as plt
 
 inputx0 = input("Choose initial position: ")
 inputv0 = input("Choose initial velocity: ")
@@ -31,8 +32,10 @@ def Euler_Method(params):
     for n in range(1, params.N):
         x_curr = x_list[-1]
         v_curr = v_list[-1]
-        x_list.append(x_curr + params.dt * oscillator.oscillatorfunc(params.Tseries[n], (x_curr, v_curr), params, noise)[0])
-        v_list.append(v_curr + params.dt * oscillator.oscillatorfunc(params.Tseries[n], (x_curr, v_curr), params, noise)[1])
+        x_list.append(x_curr + params.dt * oscillator.oscillatorfunc(params.Tseries[n],
+                                                                     (x_curr, v_curr), params, noise)[0])
+        v_list.append(v_curr + params.dt * oscillator.oscillatorfunc(params.Tseries[n],
+                                                                     (x_curr, v_curr), params, noise)[1])
         count += 1
     return x_list, v_list, count
 
@@ -48,12 +51,5 @@ def RK45_Method(params):
 sol_euler = Euler_Method(params)
 sol_rk45 = RK45_Method(params)
 
-plt.plot(params.Tseries, sol_euler[0])
-plt.plot(sol_rk45[0], sol_rk45[1])
-plt.title("x as a Function of t")
-plt.xlabel('t')
-plt.ylabel('x')
-plt.legend(['Euler', 'RK45'])
-print("Euler Method Eval Count:", sol_euler[2])
-print("RK45 Method Eval Count:", sol_rk45[2])
-plt.show()
+plot.plot_x(params, sol_euler, sol_rk45)
+#stat_analysis.analysis(params, sol_euler, sol_rk45)
