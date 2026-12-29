@@ -1,12 +1,15 @@
 import matplotlib.pyplot as plt
 
-def plot_x(params, sol_euler, sol_rk45):
-    plt.plot(params.Tseries, sol_euler[0])
-    plt.plot(sol_rk45[0], sol_rk45[1])
+
+def plot_x(params, sol_euler, sol_rk45, save=None):
+    plt.plot(params.Tseries, sol_euler[0], label='Euler')
+    if sol_rk45 is not None:
+        plt.plot(params.Tseries, sol_rk45[0], label='RK45')
     plt.title("x as a Function of t")
     plt.xlabel('t')
     plt.ylabel('x')
-    plt.legend(['Euler', 'RK45'])
-    print("Euler Method Eval Count:", sol_euler[2])
-    print("RK45 Method Eval Count:", sol_rk45[2])
-    plt.show()
+    plt.legend()
+    if save:
+        plt.savefig(save, dpi=200)
+    else:
+        plt.show()

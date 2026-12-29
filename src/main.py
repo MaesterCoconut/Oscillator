@@ -1,55 +1,46 @@
-import params
-import oscillator
+import argparse
+
+import method_solver
 import noise
 import plot
-import stat_analysis
-import numpy as np
-import scipy.integrate as integ
+from params import Parameters
 
-inputx0 = input("Choose initial position: ")
-inputv0 = input("Choose initial velocity: ")
-inputomega = input("Choose angular frequency: ")
-inputgamma = input("Choose damping coefficient: ")
-inputforce = input("Choose driving force coefficient: ")
-inputomegaforce = input("Choose driving force angular frequency: ")
-inputnoise = input("Choose noise coefficient: ")
-inputseed = input("Choose noise seed: ")
 
-params = params.Parameters(float(inputx0), float(inputv0), float(inputomega), float(inputomegaforce),
-                           float(inputgamma), float(inputforce), float(inputnoise), int(inputseed))
+def parse_args(argv=None):
+    d = Parameters  # class attributes hold the defaults
+    p = argparse.ArgumentParser(description="Damped driven harmonic oscillator with Gaussian white noise",
+                                formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    p.add_argument("--x0", type=float, default=d.x0, help="initial position")
+    p.add_argument("--v0", type=float, default=d.v0, help="initial velocity")
+    p.add_argument("--omega", type=float, default=d.omega, help="natural angular frequency")
+    p.add_argument("--gamma", type=float, default=d.gamma, help="damping coefficient")
+    p.add_argument("--force", type=float, default=d.F0_M, help="driving amplitude F0/m")
+    p.add_argument("--omega-force", type=float, default=d.omegaforce, help="driving angular frequency")
+    p.add_argument("--sigma", type=float, default=d.sigma, help="noise strength")
+    p.add_argument("--seed", type=int, default=d.seed, help="noise seed")
+    p.add_argument("--dt", type=float, help="time step (1/(100 omega) if not given)")
+    p.add_argument("--tfinal", type=float, help="end time (100/gamma if not given)")
+    p.add_argument("--save", metavar="FILE", help="save the plot to FILE instead of showing it")
+    a = p.parse_args(argv)
+    try:
+        params = Parameters(x0=a.x0, v0=a.v0, omega=a.omega, omegaforce=a.omega_force, gamma=a.gamma,
+                            F0_M=a.force, sigma=a.sigma, seed=a.seed, dt=a.dt, tfinal=a.tfinal)
+    except ValueError as e:
+        p.error(str(e))
+    return params, a.save
 
-params.dt = 1/params.omega / 100
-params.tfinal = 1/params.gamma * 100
-params.N = int(params.tfinal / params.dt)
-params.Tseries = np.linspace(0, params.tfinal, num=params.N)
 
-noise = noise.gen_noise(params)
+def main(argv=None):
+    params, save = parse_args(argv)
+    eta = noise.gen_noise(params)
+    sol_euler = method_solver.Euler_Method(params, eta)
+    # RK45 is only meaningful without noise
+    sol_rk45 = method_solver.RK45_Method(params) if params.sigma == 0 else None
+    print("Euler Method Eval Count:", sol_euler[2])
+    if sol_rk45 is not None:
+        print("RK45 Method Eval Count:", sol_rk45[2])
+    plot.plot_x(params, sol_euler, sol_rk45, save)
 
-def Euler_Method(params):
-    x_list = [params.x0]
-    v_list = [params.v0]
-    count = 0
-    for n in range(1, params.N):
-        x_curr = x_list[-1]
-        v_curr = v_list[-1]
-        x_list.append(x_curr + params.dt * oscillator.oscillatorfunc(params.Tseries[n],
-                                                                     (x_curr, v_curr), params, noise)[0])
-        v_list.append(v_curr + params.dt * oscillator.oscillatorfunc(params.Tseries[n],
-                                                                     (x_curr, v_curr), params, noise)[1])
-        count += 1
-    return x_list, v_list, count
 
-def wrapper(t, y):
-    x, v = y
-    return oscillator.oscillatorfunc(t, (x, v), params, noise)
-
-def RK45_Method(params):
-    sol = integ.solve_ivp(wrapper, (0, params.tfinal), (params.x0, params.v0), t_eval=params.Tseries
-                          , method="RK45")
-    return sol.t, sol.y[0], sol.nfev
-
-sol_euler = Euler_Method(params)
-sol_rk45 = RK45_Method(params)
-
-plot.plot_x(params, sol_euler, sol_rk45)
-#stat_analysis.analysis(params, sol_euler, sol_rk45)
+if __name__ == "__main__":
+    main()
